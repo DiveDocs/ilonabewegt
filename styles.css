@@ -133,7 +133,8 @@ a {
 .brand {
   justify-self: center;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.05;
   font-weight: 700;
   text-decoration: none;
   letter-spacing: 0.01em;
@@ -409,7 +410,7 @@ footer {
   }
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1120px) {
   :root {
     --header-height: 8.5rem;
   }
@@ -421,10 +422,6 @@ footer {
 
   .portrait-placeholder {
     width: 2.5rem;
-  }
-
-  .brand {
-    font-size: clamp(1.15rem, 2.5vw, 1.6rem);
   }
 
   .main-nav {
@@ -449,7 +446,10 @@ footer {
     padding-block: 0.6rem;
   }
 
-  .brand { grid-row: 1; }
+  .brand {
+    grid-row: 1;
+    font-size: min(15vw, 5rem);
+  }
   .header-profile { grid-row: 2; }
   .main-nav { grid-row: 3; }
 }

@@ -6,11 +6,14 @@ function createReference(entry, index, observer) {
   const card = document.createElement('article');
   card.className = 'reference-card';
 
-  const rating = document.createElement('div');
-  rating.className = 'reference-rating';
-  rating.setAttribute('role', 'img');
-  rating.setAttribute('aria-label', `${entry.stars} von 5 Sternen`);
-  rating.textContent = '★'.repeat(entry.stars) + '☆'.repeat(5 - entry.stars);
+  if (entry.stars != null) {
+    const rating = document.createElement('div');
+    rating.className = 'reference-rating';
+    rating.setAttribute('role', 'img');
+    rating.setAttribute('aria-label', `${entry.stars} von 5 Sternen`);
+    rating.textContent = '★'.repeat(entry.stars) + '☆'.repeat(5 - entry.stars);
+    card.append(rating);
+  }
 
   const quote = document.createElement('blockquote');
   quote.id = `reference-quote-${index}`;
@@ -30,14 +33,22 @@ function createReference(entry, index, observer) {
     button.textContent = expanded ? 'Weniger' : 'Mehr';
   });
 
-  const date = document.createElement('time');
-  date.dateTime = entry.date;
-  date.textContent = new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC' }).format(new Date(entry.date));
+  card.append(quote, button);
 
-  const meta = document.createElement('p');
-  meta.className = 'reference-meta';
-  meta.append(entry.name, ' · ', date);
-  card.append(rating, quote, button, meta);
+  const author = entry.author?.trim() || entry.name?.trim();
+  if (author || entry.date) {
+    const meta = document.createElement('p');
+    meta.className = 'reference-meta';
+    if (author) meta.append(author);
+    if (entry.date) {
+      const date = document.createElement('time');
+      date.dateTime = entry.date;
+      date.textContent = new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC' }).format(new Date(entry.date));
+      if (author) meta.append(' · ');
+      meta.append(date);
+    }
+    card.append(meta);
+  }
   referenceList.append(card);
   observer.observe(quote);
 }
@@ -47,11 +58,12 @@ async function loadReferences() {
     const response = await fetch('./assets/references.json');
     if (!response.ok) throw new Error('Referenzen konnten nicht geladen werden.');
     const entries = (await response.json()).filter(entry => entry
-      && typeof entry.name === 'string' && entry.name.trim()
       && typeof entry.text === 'string' && entry.text.trim()
-      && typeof entry.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
-      && Number.isFinite(Date.parse(entry.date))
-      && Number.isInteger(entry.stars) && entry.stars >= 1 && entry.stars <= 5);
+      && (entry.author == null || typeof entry.author === 'string')
+      && (entry.name == null || typeof entry.name === 'string')
+      && (entry.date == null || (typeof entry.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
+        && Number.isFinite(Date.parse(entry.date))))
+      && (entry.stars == null || (Number.isInteger(entry.stars) && entry.stars >= 1 && entry.stars <= 5)));
 
     if (!entries.length) {
       referenceStatus.textContent = 'Noch keine Referenzen veröffentlicht.';
@@ -65,7 +77,7 @@ async function loadReferences() {
         }
       }
     });
-    entries.sort((a, b) => b.date.localeCompare(a.date));
+    entries.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
     entries.forEach((entry, index) => createReference(entry, index, observer));
     referenceStatus.hidden = true;
   } catch {
