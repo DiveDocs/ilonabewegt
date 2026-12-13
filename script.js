@@ -1,13 +1,3 @@
-const motifTrack = document.querySelector('.motif-track');
-const motifToggle = document.querySelector('.motif-toggle');
-
-motifToggle.addEventListener('click', () => {
-  const isPaused = motifTrack.classList.toggle('is-paused');
-  motifTrack.style.animationPlayState = isPaused ? 'paused' : '';
-  motifToggle.setAttribute('aria-label', isPaused ? 'Laufband fortsetzen' : 'Laufband pausieren');
-  motifToggle.querySelector('span').textContent = isPaused ? 'Weiter' : 'Pause';
-});
-
 const contactForm = document.querySelector('.contact-form');
 const contactEmail = document.querySelector('#contact-email');
 contactForm.addEventListener('submit', event => {

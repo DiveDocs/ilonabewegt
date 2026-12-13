@@ -240,34 +240,6 @@ h3 {
 .motif-hide-jump { left: 27.1%; top: 76%; width: 12.1%; height: 12%; }
 .motif-reward { left: 86.8%; top: 80.4%; width: 12.4%; min-height: 15%; }
 
-.motif-track:hover {
-  animation-play-state: paused;
-}
-
-.motif-toggle {
-  position: absolute;
-  z-index: 1;
-  right: max(0.75rem, var(--page-gutter));
-  bottom: 0.75rem;
-  min-height: 2.75rem;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid var(--color-ink);
-  border-radius: 999px;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.motif-toggle:hover {
-  background: var(--color-sage-light);
-}
-
-.motif-band:has(.motif-toggle:focus-visible) .motif-track {
-  animation-play-state: paused;
-}
-
 @keyframes motif-scroll {
   to {
     transform: translateX(-50%);
@@ -464,10 +436,6 @@ footer {
   }
 
   .motif-group[aria-hidden="true"] {
-    display: none;
-  }
-
-  .motif-toggle {
     display: none;
   }
 
