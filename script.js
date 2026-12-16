@@ -1,3 +1,11 @@
+const siteHeader = document.querySelector('.site-header');
+function updateScrollPadding() {
+  document.documentElement.style.setProperty('--sticky-height', siteHeader.offsetHeight + 'px');
+}
+
+updateScrollPadding();
+new ResizeObserver(updateScrollPadding).observe(siteHeader);
+
 const contactForm = document.querySelector('.contact-form');
 const contactEmail = document.querySelector('#contact-email');
 contactForm.addEventListener('submit', event => {
