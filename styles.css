@@ -427,7 +427,7 @@ footer {
 
   .brand {
     grid-row: 1;
-    font-size: min(15vw, 5rem);
+    font-size: min(12vw, 3.75rem);
   }
   .header-profile { grid-row: 2; }
   .main-nav { grid-row: 3; }
